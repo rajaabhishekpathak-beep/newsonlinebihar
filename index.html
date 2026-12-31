@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>बिहार समाचार</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ed;--card:#fff;--ink:#1e1b2e;--mut:#5b5670;--line:#f0ddc8;--shadow:0 6px 0 rgba(30,27,46,.12),0 14px 28px rgba(30,27,46,.14)}
+@media(prefers-color-scheme:dark){:root{--bg:#14101f;--card:#211a33;--ink:#f5f0ff;--mut:#bdb3d6;--line:#3a2f55;--shadow:0 6px 0 rgba(0,0,0,.4),0 14px 28px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+header{background:linear-gradient(120deg,#b91c1c,#ea580c 45%,#7c3aed);color:#fff;padding:18px 16px 14px;border-radius:0 0 26px 26px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.wrap{max-width:1060px;margin:auto;padding:0 14px}
+h1{font-family:"Baloo 2",sans-serif;font-size:clamp(26px,6vw,42px);margin:0;line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{margin:6px 0 0;font-weight:600;opacity:.95}
+.edition{display:inline-block;margin-top:10px;background:#fff;color:#b91c1c;font-weight:800;padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.breaking{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#991b1b,#dc2626 55%,#ea580c);color:#fff;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.breaking-label{flex:0 0 auto;background:#fff;color:#b91c1c;font-weight:800;font-size:13px;letter-spacing:.4px;padding:6px 9px;border-radius:8px;animation:bpulse 1.2s ease-in-out infinite}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.breaking-label{animation:none}}
+#breakingText{color:#fff;text-decoration:none;font-weight:800;line-height:1.35;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.breaking-time{flex:0 0 auto;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.28);padding:5px 9px;border-radius:999px}
+.searchbar{position:sticky;top:56px;z-index:5;background:var(--bg);padding:14px 0 8px}
+.abhi{margin:16px 0 8px;background:linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#7c3aed);border-radius:22px;padding:16px;color:#fff;box-shadow:var(--shadow)}
+.abhi-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.abhi h2{margin:0;color:#fff}
+.updated{background:#fff;color:#b91c1c;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.abhi-note{margin:8px 0 12px;font-weight:600;line-height:1.6;opacity:.96}
+.abhi ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.abhi ol{grid-template-columns:1fr 1fr}}
+.abhi li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:11px 12px}
+.abhi .stamp{display:inline-block;background:#facc15;color:#7f1d1d;font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.abhi a{color:#fff;font-weight:800;text-decoration:none;line-height:1.45;display:block}
+.abhi .src{font-size:13px;opacity:.92;font-weight:600;margin-top:4px}
+@media(max-width:640px){.breaking{height:66px}.breaking-time{display:none}.breaking-label{font-size:11.5px;padding:6px 7px}#breakingText{font-size:14.5px}.searchbar{top:66px}}
+input[type=search],select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:16px;padding:10px 16px;font:inherit;font-size:17px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(30,27,46,.1)}
+h2{font-family:"Baloo 2",sans-serif;font-size:26px;margin:14px 0 4px}
+.count{color:var(--mut);margin:0 0 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.badge{display:inline-block;color:#fff;font-weight:800;font-size:13px;padding:4px 11px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.card h3{font-family:"Baloo 2",sans-serif;font-size:20px;line-height:1.35;margin:10px 0 6px}
+.card p{margin:0 0 12px;line-height:1.65;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;font-size:14px;color:var(--mut);font-weight:600}
+.meta a{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:40px;display:inline-flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:8px 13px;border-radius:999px;min-height:40px;cursor:pointer;box-shadow:0 3px 0 rgba(30,27,46,.12)}
+.chip.on{background:linear-gradient(120deg,#059669,#0ea5e9);color:#fff;border-color:transparent}
+.empty{background:var(--card);border-radius:20px;padding:26px;text-align:center;box-shadow:var(--shadow);font-weight:600;line-height:1.7}
+footer{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.7;color:var(--mut);font-size:14.5px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:2px solid var(--line);padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+nav .row{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+nav button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:11px;font-weight:800;line-height:1.2;padding:6px 1px;border-radius:14px;min-height:56px;cursor:pointer}
+nav button .ic{display:block;font-size:21px}
+nav button.on{color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="breaking" role="region" aria-label="Breaking News">
+<span class="breaking-label">🔴 BREAKING NEWS</span>
+<a id="breakingText" href="#" target="_blank" rel="noopener"></a>
+<span class="breaking-time" id="breakingTime"></span>
+</div>
+<header><div class="wrap">
+<h1>📰 बिहार समाचार</h1>
+<p class="sub">बिहार के सभी ज़िले • सरकारी खबरें • सारण व DM अपडेट • दिल्ली • NCR — सब हिंदी में, स्रोत के साथ</p>
+<span class="edition">📅 गुरुवार, 31 दिसंबर 2026 — शाम संस्करण • अंतिम अपडेट शाम 7:13 बजे</span>
+</div></header>
+
+<main class="wrap">
+<div class="searchbar"><input type="search" id="q" placeholder="🔍 खबर या ज़िला खोजें — जैसे: सारण, कैबिनेट, स्कूल, नोएडा…" aria-label="खबर खोजें"></div>
+<div id="districtBox" hidden>
+<label for="district" style="font-weight:800">🗺️ अपना ज़िला चुनें (कुल 38 ज़िले)</label>
+<select id="district" style="margin-top:8px"></select>
+<div class="chips" id="chips"></div>
+</div>
+<section class="abhi" id="abhi" hidden>
+<div class="abhi-head"><h2>🔴 अभी-अभी</h2><span class="updated">🕐 अंतिम अपडेट: 31 दिसंबर 2026, शाम 7:13 बजे</span></div>
+<p class="abhi-note">सबसे नई और सबसे बड़ी खबरें सबसे ऊपर, समय के साथ। कोई बड़ी घटना होते ही Royal उसे तुरंत यहाँ और ऊपर वाली लाल BREAKING NEWS पट्टी में जोड़ देता है — बस page refresh करके देखो।</p>
+<ol id="abhiList"></ol>
+</section>
+<h2 id="tabTitle"></h2>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<footer>
+<b>🔴 Breaking News कैसे मिलेगा?</b> कोई बड़ी घटना हो जाए तो उसकी खबर सबसे ऊपर लाल BREAKING NEWS पट्टी में और 'ताज़ा खबरें' के 'अभी-अभी' हिस्से में समय के साथ तुरंत जोड़ दी जाती है। Royal रोज़ सुबह–दोपहर–शाम के संस्करण के अलावा भी बड़ी घटना पर तुरंत update करके देता है — तुम्हें बस website खोलनी है या page refresh करना है, सबसे नई खबर सबसे ऊपर दिखेगी।<br>
+<b>ℹ️ अपडेट के बारे में:</b> यह संस्करण 31 दिसंबर 2026, शाम 7:13 बजे तक की खबरों का है। हर खबर पर तारीख़, वह कितनी देर पहले की है (आज/कल/कितने दिन पहले) और असली स्रोत का link दिया है। कोई login नहीं, कोई robot जाँच नहीं — खोलते ही खबरें। अंतिम निर्णय हमेशा संबंधित विभाग/जिला प्रशासन की आधिकारिक सूचना से ही मानें।
+</footer>
+</main>
+<nav><div class="row" id="tabs"></div></nav>
+
+<script>
+var TABS=[
+{id:"tazaa",ic:"🏠",label:"ताज़ा खबरें",color:"linear-gradient(120deg,#dc2626,#f97316)"},
+{id:"jile",ic:"🗺️",label:"सभी ज़िले",color:"linear-gradient(120deg,#059669,#0ea5e9)"},
+{id:"sarkari",ic:"🏛️",label:"सरकारी",color:"linear-gradient(120deg,#7c3aed,#db2777)"},
+{id:"saran",ic:"📍",label:"सारण ज़िला",color:"linear-gradient(120deg,#ea580c,#eab308)"},
+{id:"dm",ic:"👨‍💼",label:"DM अपडेट",color:"linear-gradient(120deg,#2563eb,#0891b2)"},
+{id:"delhi",ic:"🏙️",label:"दिल्ली",color:"linear-gradient(120deg,#be185d,#7c3aed)"},
+{id:"ncr",ic:"🌆",label:"NCR",color:"linear-gradient(120deg,#0f766e,#65a30d)"}];
+var DISTRICTS=["अररिया","अरवल","औरंगाबाद","बांका","बेगूसराय","भागलपुर","भोजपुर","बक्सर","दरभंगा","पूर्वी चंपारण","गया","गोपालगंज","जमुई","जहानाबाद","कैमूर","कटिहार","खगड़िया","किशनगंज","लखीसराय","मधेपुरा","मधुबनी","मुंगेर","मुजफ्फरपुर","नालंदा","नवादा","पटना","पूर्णिया","रोहतास","सहरसा","समस्तीपुर","सारण","शेखपुरा","शिवहर","सीतामढ़ी","सिवान","सुपौल","वैशाली","पश्चिमी चंपारण"];
+// cats, districts ([] = पूरे बिहार पर लागू), date, source, url
+var NEWS=[
+{t:"वैशाली में पहली कैबिनेट बैठक: 64 प्रस्तावों पर मुहर, लिच्छवी विश्वविद्यालय बनेगा",d:"मुख्यमंत्री सम्राट चौधरी की अध्यक्षता में पटना से बाहर पहली कैबिनेट बैठक वैशाली में हुई। लिच्छवी विश्वविद्यालय, 5-स्टार रिसॉर्ट, औद्योगिक क्षेत्र विस्तार और गंगा-जल पेयजल योजना समेत वैशाली के छह बड़े प्रस्ताव पास हुए।",cats:["tazaa","jile","sarkari"],dist:["वैशाली"],date:"30 दिसंबर 2026",src:"अमर उजाला",url:"https://www.amarujala.com/bihar/muzaffarpur/bihar-news-vaishali-six-big-cabinet-decisionsb-lichchhavi-university-ndustry-ganga-path-muzaffarpur-news-c-1-1-noi1236-5086862-2026-12-30"},
+{t:"महिला आरक्षण नियम बदला: योग्य महिला न मिले तो उसी साल पुरुष से भरा जाएगा पद",d:"सरकारी नौकरियों में 35% महिला आरक्षण के तहत खाली रह गए पद अब अगले साल नहीं टलेंगे — उसी भर्ती वर्ष में उसी वर्ग के पुरुष उम्मीदवार से भरे जाएंगे। बिहार निवास (डोमिसाइल) शर्त पहले जैसी रहेगी।",cats:["tazaa","jile","sarkari"],dist:[],date:"31 दिसंबर 2026",src:"ABP Live",url:"https://www.abplive.com/education/bihat-government-jobs-women-quota-rule-reversal-samrat-choudhary-cabinet-3234031/amp"},
+{t:"एक लाख बायोगैस संयंत्रों पर 75% सब्सिडी — 'मुख्यमंत्री बायोगैस दीदी योजना'",d:"कैबिनेट ने तीन वर्षों में ₹350 करोड़ से एक लाख बायोगैस संयंत्र लगाने को मंजूरी दी। पशुपालक व जीविका दीदियों के परिवारों को प्राथमिकता मिलेगी; करीब ₹35 हज़ार के संयंत्र में लाभुक को ₹10 हज़ार देने होंगे।",cats:["tazaa","jile","sarkari"],dist:[],date:"30 दिसंबर 2026",src:"दैनिक जागरण",url:"https://www.jagran.com/bihar/patna-city-bihar-cabinet-approves-75-percentage-biogas-plant-subsidy-scheme-key-projects-40486545.html"},
+{t:"कोसी तटबंध मज़बूत होंगे: ₹601.06 करोड़ मंजूर, मुजफ्फरपुर को ₹325 करोड़ की जलापूर्ति",d:"पूर्वी व पश्चिमी कोसी तटबंधों को ऊँचा व मज़बूत किया जाएगा और उन पर सड़क भी बनेगी। साथ ही AMRUT 2.0 के तहत मुजफ्फरपुर शहर की पेयजल परियोजना के लिए ₹325.34 करोड़ स्वीकृत हुए।",cats:["jile","sarkari"],dist:["मुजफ्फरपुर"],date:"30 दिसंबर 2026",src:"दैनिक जागरण",url:"https://www.jagran.com/bihar/vaishali-bihar-cabinet-approves-kosi-embankment-muzaffarpur-water-projects-40486117.html"},
+{t:"16 सरकारी मेडिकल व डेंटल कॉलेज PPP मॉडल पर चलेंगे",d:"कैबिनेट ने राज्य के 16 सरकारी मेडिकल और डेंटल कॉलेज-अस्पतालों को PPP मॉडल पर संचालित करने की नीति को स्वीकृति दी। साथ ही 'मशाल' खेल प्रतिभा कार्यक्रम के लिए ₹80 करोड़ मंजूर हुए।",cats:["jile","sarkari"],dist:[],date:"30 दिसंबर 2026",src:"RXTV भारत",url:"https://rxtvbharat.com/bihar-cabinet-63-proposals-vaishali-2026/"},
+{t:"पटना में 'बिहार गौरव उद्यान' खुला: 1,000 टन कबाड़ से बनीं 38 कलाकृतियाँ",d:"बांस घाट पर ₹14.98 करोड़ से बना वेस्ट-टू-वंडर पार्क आम लोगों के लिए खुल गया। यहाँ डॉ. राजेंद्र प्रसाद का 45 फुट ऊँचा स्मारक और बिहार की विरासत दर्शाती 38 कलाकृतियाँ हैं।",cats:["tazaa","jile"],dist:["पटना"],date:"30 दिसंबर 2026",src:"दैनिक जागरण",url:"https://www.jagran.com/bihar/patna-city-bihar-gaurav-park-built-from-1000-tonnes-of-scrap-inauguration-by-cm-samrat-choudhary-40485712.html"},
+{t:"ठंड का कहर: कई ज़िलों में कक्षा 8 तक स्कूल 31 दिसंबर तक बंद",d:"जहानाबाद, दरभंगा व बेगूसराय में कक्षा 8 तक की पढ़ाई 31 दिसंबर तक स्थगित रही; दरभंगा में आंगनबाड़ी 2 जनवरी तक बंद। कक्षा 9–12 की पढ़ाई बदले समय पर चल रही है — नया आदेश आज आ सकता है।",cats:["tazaa","jile"],dist:["जहानाबाद","दरभंगा","बेगूसराय"],date:"31 दिसंबर 2026",src:"News4Nation",url:"https://demo.news4nation.com/education/bihar-school-holiday-schools-closed-in-3-districts-till-december-31-amid-cold-wave-864398"},
+{t:"वैशाली व सिवान में भी स्कूल बंद: DM का आदेश",d:"वैशाली में DM वर्षा सिंह के आदेश से 30–31 दिसंबर तक कक्षा 8 तक स्कूल बंद रहे। सिवान में DM विजय प्रकाश मीणा ने 29–31 दिसंबर तक बंदी और कक्षा 9 से ऊपर सुबह 10 से दोपहर 3 बजे तक का समय तय किया।",cats:["jile"],dist:["वैशाली","सिवान"],date:"30 दिसंबर 2026",src:"प्रभात खबर",url:"https://www.prabhatkhabar.com/education/vaishali-school-closed-till-31-december-classes-till-8th-standard-closed-dm-varsha-singh"},
+{t:"बिहार स्पेस टेक्नोलॉजी सेंटर बनेगा, सारण सहकारी बैंक को ₹5.47 करोड़",d:"कैबिनेट ने पाँच वर्षों में ₹44.35 करोड़ से बिहार स्पेस टेक्नोलॉजी सेंटर की स्थापना मंजूर की। सारण जिला केंद्रीय सहकारी बैंक के लिए ₹5.47 करोड़ और मिथिला बैंक के लिए ₹6.71 करोड़ की वित्तीय प्रतिबद्धता भी स्वीकृत हुई।",cats:["jile","sarkari","saran"],dist:["सारण"],date:"30 दिसंबर 2026",src:"दैनिक भास्कर",url:"https://www.bhaskarhindi.com/other/vaishali-mein-samrat-cabinet-ki-saal-ki-aakhiri-baithak-udyog-shiksha-paryatan-aur-badh-prabandhan-samet-kai-kshetron-mein-bade-faisle-1414411"},
+{t:"आज सारण में तीन भू-अर्जन शिविर: सिरसाबली, सोनहो व पोझी में सुबह 11 से शाम 4 बजे",d:"रैयत मुआवज़ा के बचे दस्तावेज़, अभिश्रव प्रपत्र, भूमि मापी, LPC व वंशावली के आवेदन जमा कर सकते हैं। कल अमनौर व दरियापुर के शिविरों में 26 लोग आए और 16 आवेदनों का निष्पादन हुआ।",cats:["tazaa","saran","dm"],dist:["सारण"],date:"31 दिसंबर 2026",src:"जिला प्रशासन, सारण",time:"आज सुबह 11:00–शाम 4:00 बजे शिविर",url:"https://sonpurupdate.web.app/"},
+{t:"DM आदेश: सारण में 31 दिसंबर तक स्कूल सुबह 10 से शाम 4:30 बजे तक",d:"शीतलहर को देखते हुए जिलाधिकारी वैभव श्रीवास्तव ने 28–31 दिसंबर तक सभी शैक्षणिक गतिविधियाँ सुबह 10 बजे से शाम 4:30 बजे के बीच संचालित करने का आदेश दिया। यह आंगनबाड़ी व कोचिंग संस्थानों पर भी लागू रहा।",cats:["saran","dm","jile"],dist:["सारण"],date:"27 दिसंबर 2026",src:"छपरा टुडे",url:"https://chhapratoday.com/in-saran-academic-activities-will-now-take-place-from-1000-am-to-430-pm-until-december-31/"},
+{t:"सारण के विद्यार्थियों के लिए संविधान ज्ञान प्रश्नोत्तरी: पंजीकरण 5 जनवरी तक",d:"DM वैभव श्रीवास्तव की अध्यक्षता में समीक्षा बैठक हुई। अनुसूचित जाति वर्ग के कक्षा 11–12 व स्नातक विद्यार्थी भाग ले सकते हैं; पुरस्कार जिला स्तर ₹25,000, राज्य स्तर ₹50,000 व राष्ट्रीय स्तर ₹1,00,000 है।",cats:["saran","dm"],dist:["सारण"],date:"31 दिसंबर 2026",src:"जिला प्रशासन, सारण (Public App)",url:"https://public.app/video/sp_fl2gxkx6kdpqc"},
+{t:"जनसुनवाई में DM ने सुनीं आमजनों की समस्याएँ",d:"जिलाधिकारी वैभव श्रीवास्तव ने समाहरणालय में जनसुनवाई कर स्वास्थ्य, भूमि व राजस्व मामलों में अधिकारियों को जाँच कर समयबद्ध कार्रवाई का निर्देश दिया।",cats:["saran","dm"],dist:["सारण"],date:"29 दिसंबर 2026",src:"जिला प्रशासन, सारण (Public App)",url:"https://public.app/video/sp_250v4ne2mjypt"},
+{t:"छपरा श्यामचक सामुदायिक भवन का कायाकल्प पूरा",d:"वार्ड संख्या 2 के श्यामचक (ब्रह्मपुर) स्थित सामुदायिक भवन की मरम्मत व सौंदर्यीकरण का कार्य पूरा हो गया है, जिससे आमजनों के आयोजनों के लिए बेहतर सुविधा मिलेगी।",cats:["saran"],dist:["सारण"],date:"31 दिसंबर 2026",src:"Public App",url:"https://public.app/video/sp_3la2t5lbjwllh"},
+{t:"दिल्ली में नए साल पर ट्रैफिक अलर्ट: कनॉट प्लेस शाम 7 बजे से नो-एंट्री",d:"31 दिसंबर शाम 7 बजे के बाद कनॉट प्लेस व आसपास वाहनों का प्रवेश बंद रहेगा। इस्कॉन व कालकाजी मंदिर के पास 31 दिसंबर शाम 4 बजे से 1 जनवरी सुबह 6 बजे तक रूट डायवर्ट रहेगा; ट्रैफिक हेल्पलाइन 1095 है।",cats:["tazaa","delhi"],dist:[],date:"31 दिसंबर 2026",time:"आज शाम 7:00 बजे से लागू",src:"दैनिक जागरण",url:"https://www.jagran.com/delhi/new-delhi-city-delhi-new-year-traffic-advisory-no-entry-to-connaught-place-after-7-pm-on-dec-31-check-full-details-40486631.html"},
+{t:"दिल्ली ठिठुरी: पारा 5 डिग्री, हवा 'खराब' श्रेणी में (AQI 223)",d:"साल के आखिरी दिन न्यूनतम तापमान करीब 5°C रहा और शीतलहर बनी हुई है। 1 जनवरी को तापमान 4–20°C रह सकता है और सुबह कोहरा छाएगा।",cats:["delhi"],dist:[],date:"31 दिसंबर 2026",src:"दैनिक जागरण",url:"https://www.jagran.com/delhi/new-delhi-city-delhi-cold-wave-temperature-dips-to-5-degree-celcius-poor-aqi-continues-40486846.html"},
+{t:"पालम में पारा 2.8°C, पर दिसंबर का औसत AQI 11 साल में सबसे कम",d:"दिल्ली में दिसंबर का औसत AQI 270.83 रहा, जो पिछले साल के 351 से करीब 23% कम है। कोहरे के बीच IGI एयरपोर्ट पर उड़ानें सामान्य रहीं, कोई फ्लाइट कैंसल नहीं हुई।",cats:["delhi"],dist:[],date:"31 दिसंबर 2026",src:"नवभारत टाइम्स",url:"https://navbharattimes.indiatimes.com/metro/delhi/other-news/delhi-shivers-on-new-years-eve-as-palam-records-2-8c-december-air-quality-is-best-in-11-years-cold-wave/articleshow/137185368.cms"},
+{t:"नोएडा–ग्रेटर नोएडा ई-बस किराया आधा: 5 किमी तक सिर्फ़ ₹10",d:"तीनों प्राधिकरणों की सहमति से न्यूनतम किराया ₹20 से घटाकर ₹10 किया गया; पाँच स्लैब में अधिकतम किराया ₹50 होगा। ग्रेटर नोएडा वेस्ट में नए रूट और छात्रों-श्रमिकों के लिए बस पास पर भी काम होगा।",cats:["tazaa","ncr"],dist:[],date:"30 दिसंबर 2026",src:"आज तक",url:"https://www.aajtak.in/uttar-pradesh/story/noida-greater-noida-e-bus-minimum-fare-reduced-10-rupees-new-fare-chart-ntc-rlch-rptc-2735177-2026-12-30"},
+{t:"NCR में नमो भारत के 4 नए रूट: गाजियाबाद–जेवर, गुरुग्राम–फरीदाबाद–नोएडा भी",d:"नए साल 2027 में गाजियाबाद–जेवर एयरपोर्ट (72.44 किमी), दिल्ली–पानीपत–करनाल और दिल्ली–गुरुग्राम–बहरोड़ कॉरिडोर पर काम शुरू हो सकता है। गुरुग्राम–फरीदाबाद–नोएडा रूट से फरीदाबाद–गुरुग्राम सफर करीब 20 मिनट का होगा।",cats:["ncr"],dist:[],date:"दिसंबर 2026",src:"NDTV India",url:"https://ndtv.in/india/delhi-ncr-namo-bharat-rapid-rail-4-new-corridors-ghaziabad-jewar-panipat-karnal-gurugram-faridabad-noida-full-details-12508246"},
+{t:"पहाड़ों की बर्फबारी से NCR में कड़ाके की ठंड, कोहरे की चेतावनी",d:"IMD ने दिल्ली, नोएडा, गुरुग्राम, गाजियाबाद व फरीदाबाद में घने कोहरे और तापमान में 3–5 डिग्री गिरावट का अनुमान दिया है। सड़क, रेल व फ्लाइट आवाजाही धीमी हो सकती है।",cats:["ncr"],dist:[],date:"30 दिसंबर 2026",src:"India TV",url:"https://www.indiatv.in/amp/india/national/snowfall-in-mountains-increased-cold-in-delhi-ncr-temperatures-drop-3-to-5-degrees-celsius-rain-alert-2026-12-30-1262239"},
+{t:"कोहरे से दिल्ली डिवीज़न में 61 ट्रेनें लेट, राजगीर–नई दिल्ली श्रमजीवी भी प्रभावित",d:"29 दिसंबर की सुबह दिल्ली डिवीज़न की 69 में से 61 ट्रेनें देरी से चलीं। राजगीर–नई दिल्ली श्रमजीवी एक्सप्रेस करीब 1 घंटा 50 मिनट लेट रही।",cats:["ncr","jile"],dist:["नालंदा"],date:"29 दिसंबर 2026",src:"Business Today",url:"https://www.businesstoday.in/india/story/delhi-ncr-weather-imd-warns-of-cold-wave-snowfall-across-north-india-several-flights-61-trains-dealyed-576069-2026-12-29"}
+];
+var BREAKING_IDX=[14,1,9,0], ABHI_IDX=[14,1,9,6,11,0];
+function fresh(n){var d=parseInt(n.date,10);if(d===31)return "आज";if(d===30)return "कल";if(d)return (31-d)+" दिन पहले";return "दिसंबर 2026"}
+function stamp(n){return n.time?n.time:(fresh(n)+" • "+n.date)}
+var bIdx=0,bText=document.getElementById("breakingText"),bTime=document.getElementById("breakingTime");
+function showBreaking(){var n=NEWS[BREAKING_IDX[bIdx]];bText.textContent=n.t;bText.href=n.url;bTime.textContent="🕐 "+stamp(n)}
+showBreaking();
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(function(){bIdx=(bIdx+1)%BREAKING_IDX.length;showBreaking()},6000)}
+var cur="tazaa", dist="सभी ज़िले";
+var tabsEl=document.getElementById("tabs"),grid=document.getElementById("grid"),q=document.getElementById("q");
+var sel=document.getElementById("district");
+sel.innerHTML='<option>सभी ज़िले</option>'+DISTRICTS.map(function(d){return "<option>"+d+"</option>"}).join("");
+document.getElementById("chips").innerHTML=["सभी ज़िले"].concat(DISTRICTS).map(function(d){return '<button class="chip" data-d="'+d+'">'+d+"</button>"}).join("");
+function tabOf(id){return TABS.filter(function(t){return t.id===id})[0]}
+function renderTabs(){tabsEl.innerHTML=TABS.map(function(t){return '<button data-id="'+t.id+'" class="'+(t.id===cur?"on":"")+'" style="'+(t.id===cur?"background:"+t.color:"")+'"><span class="ic">'+t.ic+"</span>"+t.label+"</button>"}).join("");
+tabsEl.querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.id;render()}})}
+function render(){
+ renderTabs();
+ var t=tabOf(cur);
+ document.getElementById("districtBox").hidden=(cur!=="jile");
+ document.getElementById("tabTitle").textContent=t.ic+" "+t.label+(cur==="jile"&&dist!=="सभी ज़िले"?" — "+dist:"");
+ document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.dataset.d===dist);c.onclick=function(){dist=c.dataset.d;sel.value=dist;render()}});
+ var s=q.value.trim();
+ var abhi=document.getElementById("abhi");
+ abhi.hidden=!(cur==="tazaa"&&!s);
+ if(!abhi.hidden){document.getElementById("abhiList").innerHTML=ABHI_IDX.map(function(i){var n=NEWS[i];return '<li><span class="stamp">🕐 '+stamp(n)+'</span><a href="'+n.url+'" target="_blank" rel="noopener">'+n.t+'</a><div class="src">🗞️ स्रोत: '+n.src+' • पूरी खबर के लिए शीर्षक दबाएँ ↗</div></li>'}).join("")}
+ var list=NEWS.filter(function(n){
+   if(n.cats.indexOf(cur)<0)return false;
+   if(cur==="jile"&&dist!=="सभी ज़िले"&&n.dist.length&&n.dist.indexOf(dist)<0)return false;
+   if(s&&(n.t+n.d+n.dist.join(" ")+n.src).indexOf(s)<0)return false;
+   return true;});
+ document.getElementById("count").textContent=list.length+" खबरें • 31 दिसंबर 2026 शाम संस्करण • अंतिम अपडेट शाम 7:13 बजे"+(cur==="jile"?" • पूरे बिहार पर लागू खबरें हर ज़िले में दिखती हैं":"");
+ grid.innerHTML=list.length?list.map(function(n){
+  var place=n.dist.length?n.dist.join(", "):(cur==="jile"||cur==="sarkari"?"पूरे बिहार पर लागू":"");
+  var isBr=BREAKING_IDX.indexOf(NEWS.indexOf(n))>=0;
+  return '<article class="card"><span class="badge" style="background:'+t.color+'">'+t.ic+" "+t.label+"</span>"+(isBr?' <span class="badge" style="background:#dc2626">🔴 BREAKING</span>':"")+"<h3>"+n.t+"</h3><p>"+n.d+'</p><div class="meta"><span>📅 '+n.date+" ("+fresh(n)+")"+(n.time?"<br>🕐 "+n.time:"")+(place?"<br>📍 "+place:"")+"<br>🗞️ स्रोत: "+n.src+'</span><a href="'+n.url+'" target="_blank" rel="noopener">पूरी खबर पढ़ें ↗</a></div></article>'}).join("")
+ :'<div class="empty" style="grid-column:1/-1">इस खोज/ज़िले के लिए इस संस्करण में कोई खबर नहीं मिली।<br>दूसरा शब्द खोजकर देखें या नीचे के tab से दूसरी खबरें पढ़ें।</div>';
+}
+sel.onchange=function(){dist=sel.value;render()};
+q.oninput=render;
+render();
+</script>
+</body>
+</html>
